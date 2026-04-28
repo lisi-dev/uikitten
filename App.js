@@ -168,6 +168,74 @@ export default function App() {
               
             </View>
           </Card>
+
+          <Card style={styles.card}>
+            <Text category="h6" style={styles.sectionTitle}>
+              5. Modal i thjeshte
+            </Text>
+
+            <Button onPress={() => setModalVisible(!modalVisible)}>
+              {modalVisible ? "Mbylle Modalin" : "Hape Modalin"}
+            </Button>
+
+            {modalVisible && (
+              <View style={styles.fakeModal}>
+                <Text category="h6" style={styles.spaceBottom}>
+                  Ky eshte nje modal i thjeshte
+                </Text>
+                <Text category="h6" style={styles.spaceBottom}>
+                  Ky menyre eshte me stabile ne kete shembull.
+                </Text>
+                <Button size="small" onPress={()=> setModalVisible(false)}>
+                  Mbylle
+                </Button>
+              </View>
+            )}
+          </Card>
+
+          <Card style={styles.card}>
+            <Text category="h6" style={styles.sectionTitle}>
+              6. Progress Bar
+            </Text>
+
+            <Text>Progresi i kursit: {progress}%</Text>
+
+            <View style={styles.progressContainer}>
+              <View style={[styles.progressFill, {width: `${progress}`}]}/>
+            </View>
+
+            <View style={{marginTop: 12}}>
+              <Button
+                size="small"
+                onPress={() => setProgress((prev)=>Math.min(prev + 10, 100))}
+              >
+                Rrite progresin
+              </Button>
+            </View>
+          </Card>
+
+          <Card style={styles.card}>
+            <Text category="h6" style={styles.sectionTitle}>
+              7. List Component
+            </Text>
+
+            <List
+            data={students}
+            renderItem={renderStudentItem}
+            style={{maxHeight: 220}}
+            />
+          </Card>
+
+          <Card style={styles.card}>
+            <Text category="h6" style={styles.sectionTitle}>
+              8. Data Preview 
+            </Text>
+
+            <Text>Emri: { name || "-" }</Text>
+            <Text>Email: { email || "-" }</Text>
+            <Text>Kursi: { selectedCourse || "-" }</Text>
+            <Text>Pranoi kushtet: { accepted ? "Po" : "Jo" }</Text>
+          </Card>
         </ScrollView>
       </Layout>
     </ApplicationProvider>
@@ -201,5 +269,28 @@ const styles = StyleSheet.create({
   },
   spaceBottom: {
     marginBottom: 12,
-  }
-})
+  },
+  buttonGroup: {
+    gap:10
+  },
+  fakeModal: {
+    marginTop: 15,
+    padding:16,
+    borderWidth: 1,
+    borderColor: "#D6D6D6",
+    borderRadius: 8,
+    backgroundColor: "#F7F9FC"
+  },
+  progressContainer:{
+    height:12,
+    backgroundColor: "#E4E9F2",
+    borderRadius: 6,
+    overflow: "hidden",
+    marginTop: 10,
+  },
+  progressFill: {
+    height: "100%",
+    backgroundColor: "#3366FF",
+    borderRadius: 6,
+  },
+});
